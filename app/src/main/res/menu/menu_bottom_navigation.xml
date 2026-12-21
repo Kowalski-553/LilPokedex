@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/pokedexFragment"
+        android:icon="@drawable/ic_nav_pokedex"
+        android:title="@string/nav_pokedex" />
+    <item
+        android:id="@+id/comparisonFragment"
+        android:icon="@drawable/ic_nav_compare"
+        android:title="@string/nav_comparison" />
+    <item
+        android:id="@+id/collectionFragment"
+        android:icon="@drawable/ic_nav_collection"
+        android:title="@string/nav_collection" />
+</menu>

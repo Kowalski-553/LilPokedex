@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/pokedexFragment">
+
+    <fragment
+        android:id="@+id/pokedexFragment"
+        android:name="com.example.lilpokedex.ui.PokedexFragment"
+        android:label="@string/nav_pokedex"
+        tools:layout="@layout/fragment_pokedex">
+        <action
+            android:id="@+id/action_pokedexFragment_to_pokemonFragment"
+            app:destination="@id/pokemonFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/comparisonFragment"
+        android:name="com.example.lilpokedex.ui.ComparisonFragment"
+        android:label="@string/nav_comparison"
+        tools:layout="@layout/fragment_placeholder" />
+
+    <fragment
+        android:id="@+id/collectionFragment"
+        android:name="com.example.lilpokedex.ui.CollectionFragment"
+        android:label="@string/nav_collection"
+        tools:layout="@layout/fragment_placeholder" />
+
+    <fragment
+        android:id="@+id/pokemonFragment"
+        android:name="com.example.lilpokedex.ui.PokemonFragment"
+        android:label="@string/pokemon_card_title"
+        tools:layout="@layout/fragment_pokemon">
+        <argument
+            android:name="pokemonId"
+            app:argType="integer" />
+    </fragment>
+</navigation>

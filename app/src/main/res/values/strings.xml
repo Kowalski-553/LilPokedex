@@ -1,3 +1,34 @@
 <resources>
     <string name="app_name">Lil\'Pokedex</string>
+
+    <string name="nav_pokedex">Покедекс</string>
+    <string name="nav_comparison">Сравнение</string>
+    <string name="nav_collection">Коллекция</string>
+
+    <string name="pokedex_subtitle">Первые 150 покемонов из PokeAPI</string>
+    <string name="pokedex_load_error">Не удалось загрузить список покемонов</string>
+    <string name="pokedex_load_error_with_details">Не удалось загрузить список покемонов: %1$s</string>
+    <string name="retry">Повторить</string>
+
+    <string name="pokemon_card_title">Карточка покемона</string>
+    <string name="pokemon_load_error">Не удалось загрузить покемона</string>
+    <string name="pokemon_load_error_with_details">Не удалось загрузить покемона: %1$s</string>
+    <string name="pokemon_size_title">Размеры</string>
+    <string name="pokemon_height_label">Рост</string>
+    <string name="pokemon_height_format">%1$.1f м</string>
+    <string name="pokemon_weight_label">Вес</string>
+    <string name="pokemon_weight_format">%1$.1f кг</string>
+    <string name="pokemon_stats_title">Характеристики</string>
+    <string name="pokemon_abilities_label">Способности</string>
+    <string name="stat_hp">HP</string>
+    <string name="stat_attack">Атака</string>
+    <string name="stat_defense">Защита</string>
+    <string name="stat_special_attack">Спец. атака</string>
+    <string name="stat_special_defense">Спец. защита</string>
+    <string name="stat_speed">Скорость</string>
+    <string name="value_unknown">—</string>
+    <string name="back">Назад</string>
+
+    <string name="comparison_stub">Здесь будет экран сравнения двух покемонов.</string>
+    <string name="collection_stub">Здесь будет коллекция избранных покемонов.</string>
 </resources>
