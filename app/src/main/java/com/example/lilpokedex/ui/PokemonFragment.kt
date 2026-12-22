@@ -7,14 +7,17 @@ import android.view.ViewGroup
 import androidx.annotation.StringRes
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import coil.load
 import com.example.lilpokedex.R
 import com.example.lilpokedex.data.api.PokeApiClient
 import com.example.lilpokedex.data.model.PokemonDetail
+import com.example.lilpokedex.data.model.PokemonPreview
 import com.example.lilpokedex.databinding.FragmentPokemonBinding
 import com.example.lilpokedex.databinding.ViewStatRowBinding
+import com.example.lilpokedex.viewmodel.FavoritesViewModel
 import com.example.lilpokedex.viewmodel.PokemonUiState
 import com.example.lilpokedex.viewmodel.PokemonViewModel
 
@@ -24,6 +27,9 @@ class PokemonFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val viewModel: PokemonViewModel by viewModels()
+    private val favoritesViewModel: FavoritesViewModel by activityViewModels()
+
+    private var currentPokemon: PokemonDetail? = null
 
     private val pokemonId: Int
         get() = requireArguments().getInt(ARG_POKEMON_ID)
@@ -42,13 +48,22 @@ class PokemonFragment : Fragment() {
 
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.retryButton.setOnClickListener { viewModel.retry() }
+        binding.favoriteButton.setOnClickListener {
+            val pokemon = currentPokemon ?: return@setOnClickListener
+            val preview = PokemonPreview(id = pokemon.id, name = pokemon.name)
+            val adding = !favoritesViewModel.isFavorite(preview.id)
+            favoritesViewModel.toggle(preview)
+            FavoriteCoinAnimator.play(requireActivity(), binding.favoriteButton, adding)
+        }
 
         viewModel.state.observe(viewLifecycleOwner) { state -> render(state) }
+        favoritesViewModel.favorites.observe(viewLifecycleOwner) { updateFavoriteButton() }
         viewModel.loadPokemon(pokemonId)
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
+        currentPokemon = null
         _binding = null
     }
 
@@ -65,8 +80,10 @@ class PokemonFragment : Fragment() {
     }
 
     private fun bindPokemon(pokemon: PokemonDetail) {
+        currentPokemon = pokemon
         val displayName = formatPokemonName(pokemon.name)
 
+        updateFavoriteButton()
         binding.toolbar.title = displayName
         binding.pokemonImage.load(pokemon.imageUrl ?: PokeApiClient.artworkUrl(pokemon.id)) {
             crossfade(true)
@@ -96,6 +113,16 @@ class PokemonFragment : Fragment() {
     private fun bindStatRow(row: ViewStatRowBinding, @StringRes labelRes: Int, value: Int?) {
         row.statLabel.setText(labelRes)
         row.statValue.text = value?.toString() ?: getString(R.string.value_unknown)
+    }
+
+    private fun updateFavoriteButton() {
+        val isFavorite = favoritesViewModel.isFavorite(pokemonId)
+        binding.favoriteButton.setImageResource(
+            if (isFavorite) R.drawable.ic_favorite_on else R.drawable.ic_favorite_off,
+        )
+        binding.favoriteButton.contentDescription = getString(
+            if (isFavorite) R.string.favorite_remove else R.string.favorite_add,
+        )
     }
 
     private fun buildErrorMessage(details: String?): String =

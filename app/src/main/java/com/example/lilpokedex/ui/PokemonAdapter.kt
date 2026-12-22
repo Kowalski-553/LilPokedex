@@ -1,6 +1,7 @@
 package com.example.lilpokedex.ui
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -11,9 +12,15 @@ import com.example.lilpokedex.data.api.PokeApiClient
 import com.example.lilpokedex.data.model.PokemonPreview
 import com.example.lilpokedex.databinding.ItemPokemonBinding
 
+data class PokemonCardItem(
+    val pokemon: PokemonPreview,
+    val isFavorite: Boolean,
+)
+
 class PokemonAdapter(
     private val onPokemonClick: (PokemonPreview) -> Unit,
-) : ListAdapter<PokemonPreview, PokemonAdapter.PokemonViewHolder>(PokemonDiffCallback) {
+    private val onFavoriteClick: ((PokemonPreview, View) -> Unit)? = null,
+) : ListAdapter<PokemonCardItem, PokemonAdapter.PokemonViewHolder>(PokemonDiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PokemonViewHolder {
         val binding = ItemPokemonBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -28,7 +35,10 @@ class PokemonAdapter(
         private val binding: ItemPokemonBinding,
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(pokemon: PokemonPreview) {
+        fun bind(item: PokemonCardItem) {
+            val pokemon = item.pokemon
+            val context = binding.root.context
+
             binding.pokemonNumber.text = formatPokemonNumber(pokemon.id)
             binding.pokemonName.text = formatPokemonName(pokemon.name)
             binding.pokemonImage.load(PokeApiClient.artworkUrl(pokemon.id)) {
@@ -36,15 +46,33 @@ class PokemonAdapter(
                 placeholder(R.drawable.ic_pokeball)
                 error(R.drawable.ic_pokeball)
             }
+            binding.favoriteButton.setImageResource(
+                if (item.isFavorite) R.drawable.ic_favorite_on else R.drawable.ic_favorite_off,
+            )
+            binding.favoriteButton.contentDescription = context.getString(
+                if (item.isFavorite) R.string.favorite_remove else R.string.favorite_add,
+            )
+            FavoriteCardStyle.apply(binding.root, item.isFavorite)
+
+            val favoriteClick = onFavoriteClick
+            binding.favoriteButton.isEnabled = favoriteClick != null
+            binding.favoriteButton.isClickable = favoriteClick != null
+            if (favoriteClick == null) {
+                binding.favoriteButton.setOnClickListener(null)
+            } else {
+                binding.favoriteButton.setOnClickListener { button ->
+                    favoriteClick(pokemon, button)
+                }
+            }
             binding.root.setOnClickListener { onPokemonClick(pokemon) }
         }
     }
 
-    private object PokemonDiffCallback : DiffUtil.ItemCallback<PokemonPreview>() {
-        override fun areItemsTheSame(oldItem: PokemonPreview, newItem: PokemonPreview): Boolean =
-            oldItem.id == newItem.id
+    private object PokemonDiffCallback : DiffUtil.ItemCallback<PokemonCardItem>() {
+        override fun areItemsTheSame(oldItem: PokemonCardItem, newItem: PokemonCardItem): Boolean =
+            oldItem.pokemon.id == newItem.pokemon.id
 
-        override fun areContentsTheSame(oldItem: PokemonPreview, newItem: PokemonPreview): Boolean =
+        override fun areContentsTheSame(oldItem: PokemonCardItem, newItem: PokemonCardItem): Boolean =
             oldItem == newItem
     }
 }

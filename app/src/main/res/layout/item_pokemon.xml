@@ -23,6 +23,17 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:text="#025" />
 
+        <ImageButton
+            android:id="@+id/favoriteButton"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/favorite_add"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_favorite_off"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <ImageView
             android:id="@+id/pokemonImage"
             android:layout_width="120dp"
