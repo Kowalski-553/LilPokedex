@@ -90,15 +90,32 @@
                 android:textSize="14sp"
                 tools:text="#025" />
 
-            <TextView
-                android:id="@+id/pokemonName"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="4dp"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                tools:text="Pikachu" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/pokemonName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    tools:text="Pikachu" />
+
+                <ImageButton
+                    android:id="@+id/favoriteButton"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/favorite_add"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_favorite_off" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/pokemonTypes"

@@ -6,12 +6,14 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import com.example.lilpokedex.R
 import com.example.lilpokedex.data.model.PokemonPreview
 import com.example.lilpokedex.databinding.FragmentPokedexBinding
+import com.example.lilpokedex.viewmodel.FavoritesViewModel
 import com.example.lilpokedex.viewmodel.PokedexUiState
 import com.example.lilpokedex.viewmodel.PokedexViewModel
 
@@ -21,8 +23,15 @@ class PokedexFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val viewModel: PokedexViewModel by viewModels()
+    private val favoritesViewModel: FavoritesViewModel by activityViewModels()
 
-    private val adapter = PokemonAdapter { pokemon -> openPokemon(pokemon) }
+    private val adapter = PokemonAdapter(
+        onPokemonClick = { pokemon -> openPokemon(pokemon) },
+        onFavoriteClick = { pokemon, anchor -> toggleFavorite(pokemon, anchor) },
+    )
+
+    private var allPokemons: List<PokemonPreview> = emptyList()
+    private var favoriteIds: Set<Int> = emptySet()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -43,6 +52,10 @@ class PokedexFragment : Fragment() {
         binding.retryButton.setOnClickListener { viewModel.retry() }
 
         viewModel.state.observe(viewLifecycleOwner) { state -> render(state) }
+        favoritesViewModel.favorites.observe(viewLifecycleOwner) { favorites ->
+            favoriteIds = favorites.map { pokemon -> pokemon.id }.toSet()
+            submitItems()
+        }
         viewModel.loadPokedex()
     }
 
@@ -58,10 +71,28 @@ class PokedexFragment : Fragment() {
         binding.errorGroup.isVisible = state is PokedexUiState.Error
 
         when (state) {
-            is PokedexUiState.Success -> adapter.submitList(state.pokemons)
+            is PokedexUiState.Success -> {
+                allPokemons = state.pokemons
+                submitItems()
+            }
+
             is PokedexUiState.Error -> binding.errorMessage.text = buildErrorMessage(state.message)
             PokedexUiState.Loading -> Unit
         }
+    }
+
+    private fun submitItems() {
+        adapter.submitList(
+            allPokemons.map { pokemon ->
+                PokemonCardItem(pokemon = pokemon, isFavorite = pokemon.id in favoriteIds)
+            },
+        )
+    }
+
+    private fun toggleFavorite(pokemon: PokemonPreview, anchor: View) {
+        val adding = !favoritesViewModel.isFavorite(pokemon.id)
+        favoritesViewModel.toggle(pokemon)
+        FavoriteCoinAnimator.play(requireActivity(), anchor, adding)
     }
 
     private fun buildErrorMessage(details: String?): String =

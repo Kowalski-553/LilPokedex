@@ -2,4 +2,6 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="favorite_gold">#FFF5C542</color>
+    <color name="favorite_gray">#FF9E9E9E</color>
 </resources>

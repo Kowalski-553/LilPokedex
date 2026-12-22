@@ -29,6 +29,33 @@
     <string name="value_unknown">—</string>
     <string name="back">Назад</string>
 
-    <string name="comparison_stub">Здесь будет экран сравнения двух покемонов.</string>
-    <string name="collection_stub">Здесь будет коллекция избранных покемонов.</string>
+    <string name="favorite_add">Добавить в избранное</string>
+    <string name="favorite_remove">Удалить из избранного</string>
+    <string name="favorite_removed">Покемон удален из избранного</string>
+
+    <string name="collection_title">Избранные покемоны</string>
+    <string name="collection_subtitle">Сохраняются на устройстве</string>
+    <string name="collection_empty">Пока пусто. Добавьте покемона в избранное.</string>
+    <string name="favorite_details_expand">Подробнее</string>
+    <string name="favorite_details_collapse">Свернуть</string>
+
+    <string name="comparison_subtitle">Симуляция дуэли двух покемонов</string>
+    <string name="comparison_not_selected">Не выбран</string>
+    <string name="comparison_pick">Выбрать</string>
+    <string name="comparison_change">Изменить</string>
+    <string name="comparison_swap">Поменять местами</string>
+    <string name="comparison_compare">Сравнить</string>
+    <string name="comparison_result_title">Победитель</string>
+    <string name="comparison_chances_format">Шанс победы: %1$s — %2$.1f%%, %3$s — %4$.1f%%</string>
+    <string name="comparison_turns_format">Ходов до победы: %1$s — %2$s, %3$s — %4$s</string>
+    <string name="comparison_turns_infinite">∞</string>
+    <string name="comparison_stats_title">Характеристики</string>
+    <string name="comparison_stat_name_header">Характеристика</string>
+    <string name="comparison_load_error">Не удалось загрузить покемонов</string>
+    <string name="comparison_load_error_with_details">Не удалось загрузить покемонов: %1$s</string>
+    <string name="picker_title">Выберите покемона</string>
+    <string name="picker_favorites_only">Избранные</string>
+    <string name="picker_empty">Ничего не найдено</string>
+    <string name="picker_favorites_empty">В избранном пока пусто</string>
+    <string name="cancel">Отмена</string>
 </resources>

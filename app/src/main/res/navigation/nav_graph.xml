@@ -19,13 +19,17 @@
         android:id="@+id/comparisonFragment"
         android:name="com.example.lilpokedex.ui.ComparisonFragment"
         android:label="@string/nav_comparison"
-        tools:layout="@layout/fragment_placeholder" />
+        tools:layout="@layout/fragment_comparison" />
 
     <fragment
         android:id="@+id/collectionFragment"
         android:name="com.example.lilpokedex.ui.CollectionFragment"
         android:label="@string/nav_collection"
-        tools:layout="@layout/fragment_placeholder" />
+        tools:layout="@layout/fragment_collection">
+        <action
+            android:id="@+id/action_collectionFragment_to_pokemonFragment"
+            app:destination="@id/pokemonFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/pokemonFragment"
