@@ -2,9 +2,10 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.App.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
+    android:layout_margin="@dimen/grid_item_margin"
     android:clickable="true"
     android:focusable="true">
 
@@ -20,85 +21,98 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/pokemonNumber"
+            <ImageView
+                android:id="@+id/pokemonImage"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter" />
+
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:layout_weight="1"
-                android:textColor="?attr/colorOnSurfaceVariant"
-                android:textSize="14sp"
-                tools:text="#025" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/pokemonNumber"
+                    style="@style/Widget.App.TextView.CardNumber"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    tools:text="#025" />
+
+                <TextView
+                    android:id="@+id/pokemonTypes"
+                    style="@style/Widget.App.TextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:visibility="gone"
+                    tools:text="electric"
+                    tools:visibility="visible" />
+            </LinearLayout>
 
             <ImageButton
                 android:id="@+id/favoriteButton"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="top"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="4dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/favorite_remove"
+                android:padding="4dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_favorite_on" />
         </LinearLayout>
 
-        <ImageView
-            android:id="@+id/pokemonImage"
-            android:layout_width="176dp"
-            android:layout_height="176dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="4dp"
-            android:contentDescription="@null"
-            android:scaleType="fitCenter" />
-
         <TextView
             android:id="@+id/pokemonName"
-            android:layout_width="wrap_content"
+            style="@style/Widget.App.TextView.CollectionName"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="4dp"
-            android:textSize="20sp"
-            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
             tools:text="Pikachu" />
 
-        <TextView
-            android:id="@+id/pokemonTypes"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="4dp"
-            android:textColor="?attr/colorPrimary"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:visibility="gone"
-            tools:text="Electric / Flying"
-            tools:visibility="visible" />
+        <View
+            android:id="@+id/detailsDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:background="@color/app_divider" />
 
         <LinearLayout
             android:id="@+id/detailsToggle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="4dp"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
             android:focusable="true"
-            android:gravity="center_vertical"
+            android:gravity="center"
             android:orientation="horizontal"
-            android:padding="8dp">
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
 
             <TextView
                 android:id="@+id/detailsToggleText"
-                android:layout_width="0dp"
+                style="@style/Widget.App.TextView.BodyMuted"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/favorite_details_expand"
-                android:textColor="?attr/colorPrimary"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:text="@string/favorite_details_expand" />
 
             <ImageView
                 android:id="@+id/detailsArrow"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="4dp"
                 android:contentDescription="@null"
-                android:src="@drawable/ic_expand_more" />
+                android:src="@drawable/ic_expand_more"
+                app:tint="@color/app_text_muted" />
         </LinearLayout>
 
         <LinearLayout
@@ -114,25 +128,24 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="12dp"
+                android:indeterminateTint="@color/app_red" />
 
             <LinearLayout
                 android:id="@+id/detailErrorGroup"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="12dp"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
-                android:visibility="gone"
-                tools:visibility="visible">
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/detailErrorMessage"
+                    style="@style/Widget.App.TextView.BodyMuted"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:textSize="14sp"
                     tools:text="Не удалось загрузить покемона" />
 
                 <com.google.android.material.button.MaterialButton
@@ -147,77 +160,81 @@
                 android:id="@+id/detailContent"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
                 android:orientation="vertical"
-                android:visibility="gone"
-                tools:visibility="visible">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/pokemon_size_title"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                android:visibility="gone">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
                     android:baselineAligned="false"
                     android:orientation="horizontal">
 
-                    <LinearLayout
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/Widget.App.Card.Small"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="@string/pokemon_height_label"
-                            android:textColor="?attr/colorOnSurfaceVariant"
-                            android:textSize="12sp" />
+                            android:orientation="vertical"
+                            android:padding="12dp">
 
-                        <TextView
-                            android:id="@+id/detailHeight"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:textSize="16sp"
-                            tools:text="0.4 м" />
-                    </LinearLayout>
+                            <TextView
+                                style="@style/Widget.App.TextView.SmallLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/pokemon_height_label" />
 
-                    <LinearLayout
+                            <TextView
+                                android:id="@+id/detailHeight"
+                                style="@style/Widget.App.TextView.DetailValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                tools:text="0.4 м" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/Widget.App.Card.Small"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:layout_marginStart="5dp"
+                        android:layout_weight="1">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="@string/pokemon_weight_label"
-                            android:textColor="?attr/colorOnSurfaceVariant"
-                            android:textSize="12sp" />
+                            android:orientation="vertical"
+                            android:padding="12dp">
 
-                        <TextView
-                            android:id="@+id/detailWeight"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:textSize="16sp"
-                            tools:text="6.0 кг" />
-                    </LinearLayout>
+                            <TextView
+                                style="@style/Widget.App.TextView.SmallLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/pokemon_weight_label" />
+
+                            <TextView
+                                android:id="@+id/detailWeight"
+                                style="@style/Widget.App.TextView.DetailValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                tools:text="6.0 кг" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
 
                 <TextView
+                    style="@style/Widget.App.TextView.SectionTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="@string/pokemon_stats_title"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:text="@string/pokemon_stats_title" />
 
                 <include
                     android:id="@+id/detailStatHp"
@@ -244,19 +261,18 @@
                     layout="@layout/view_stat_row" />
 
                 <TextView
+                    style="@style/Widget.App.TextView.SmallLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="@string/pokemon_abilities_label"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:text="@string/pokemon_abilities_label" />
 
                 <TextView
                     android:id="@+id/detailAbilities"
+                    style="@style/Widget.App.TextView.Body"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:textSize="14sp"
                     tools:text="Static, Lightning Rod" />
             </LinearLayout>
         </LinearLayout>

@@ -7,28 +7,26 @@
 
     <TextView
         android:id="@+id/collectionTitle"
+        style="@style/Widget.App.TextView.ScreenTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/screen_padding"
         android:layout_marginTop="@dimen/screen_padding"
         android:layout_marginEnd="@dimen/screen_padding"
         android:text="@string/collection_title"
-        android:textSize="24sp"
-        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/collectionSubtitle"
+        style="@style/Widget.App.TextView.Subtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/screen_padding"
         android:layout_marginTop="4dp"
         android:layout_marginEnd="@dimen/screen_padding"
         android:text="@string/collection_subtitle"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        android:textSize="13sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/collectionTitle" />
@@ -38,7 +36,7 @@
         android:layout_width="96dp"
         android:layout_height="96dp"
         android:layout_marginTop="64dp"
-        android:alpha="0.4"
+        android:alpha="0.35"
         android:contentDescription="@null"
         android:src="@drawable/ic_pokeball"
         app:layout_constraintEnd_toEndOf="parent"
@@ -47,15 +45,14 @@
 
     <TextView
         android:id="@+id/emptyText"
+        style="@style/Widget.App.TextView.BodyMuted"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
+        android:layout_marginStart="32dp"
         android:layout_marginTop="16dp"
-        android:layout_marginEnd="24dp"
+        android:layout_marginEnd="32dp"
         android:gravity="center"
         android:text="@string/collection_empty"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        android:textSize="15sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/emptyIcon" />
@@ -64,8 +61,9 @@
         android:id="@+id/favoritesList"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:layout_marginTop="4dp"
         android:clipToPadding="false"
-        android:padding="@dimen/grid_spacing"
+        android:padding="@dimen/grid_outer_padding"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -77,6 +75,7 @@
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/messageToast"
+        style="@style/Widget.App.Card.Small"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
@@ -84,23 +83,20 @@
         android:layout_marginBottom="16dp"
         android:alpha="0"
         android:visibility="gone"
-        app:cardBackgroundColor="?attr/colorOnSurface"
-        app:cardElevation="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
         <TextView
             android:id="@+id/messageToastText"
+            style="@style/Widget.App.TextView.Body"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:paddingStart="16dp"
             android:paddingTop="12dp"
             android:paddingEnd="16dp"
             android:paddingBottom="12dp"
-            android:text="@string/favorite_removed"
-            android:textColor="?attr/colorSurface"
-            android:textSize="14sp" />
+            android:text="@string/favorite_removed" />
     </com.google.android.material.card.MaterialCardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

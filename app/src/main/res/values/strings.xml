@@ -23,8 +23,8 @@
     <string name="stat_hp">HP</string>
     <string name="stat_attack">Атака</string>
     <string name="stat_defense">Защита</string>
-    <string name="stat_special_attack">Спец. атака</string>
-    <string name="stat_special_defense">Спец. защита</string>
+    <string name="stat_special_attack">Сп. атака</string>
+    <string name="stat_special_defense">Сп. защ.</string>
     <string name="stat_speed">Скорость</string>
     <string name="value_unknown">—</string>
     <string name="back">Назад</string>
@@ -33,20 +33,21 @@
     <string name="favorite_remove">Удалить из избранного</string>
     <string name="favorite_removed">Покемон удален из избранного</string>
 
-    <string name="collection_title">Избранные покемоны</string>
-    <string name="collection_subtitle">Сохраняются на устройстве</string>
+    <string name="collection_title">Коллекция</string>
+    <string name="collection_subtitle">Избранные покемоны</string>
     <string name="collection_empty">Пока пусто. Добавьте покемона в избранное.</string>
     <string name="favorite_details_expand">Подробнее</string>
     <string name="favorite_details_collapse">Свернуть</string>
 
-    <string name="comparison_subtitle">Симуляция дуэли двух покемонов</string>
+    <string name="comparison_subtitle">Выберите двух покемонов</string>
     <string name="comparison_not_selected">Не выбран</string>
     <string name="comparison_pick">Выбрать</string>
     <string name="comparison_change">Изменить</string>
     <string name="comparison_swap">Поменять местами</string>
     <string name="comparison_compare">Сравнить</string>
-    <string name="comparison_result_title">Победитель</string>
+    <string name="comparison_result_title">Шансы на победу</string>
     <string name="comparison_chances_format">Шанс победы: %1$s — %2$.1f%%, %3$s — %4$.1f%%</string>
+    <string name="comparison_percent_format">%1$.1f%%</string>
     <string name="comparison_turns_format">Ходов до победы: %1$s — %2$s, %3$s — %4$s</string>
     <string name="comparison_turns_infinite">∞</string>
     <string name="comparison_stats_title">Характеристики</string>

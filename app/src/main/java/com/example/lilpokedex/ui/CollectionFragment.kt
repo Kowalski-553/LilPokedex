@@ -29,6 +29,9 @@ class CollectionFragment : Fragment() {
 
     private val adapter = FavoriteAdapter(
         onPokemonClick = { pokemon -> openPokemon(pokemon) },
+        onRemoveAnimation = { anchor ->
+            FavoriteCoinAnimator.play(requireActivity(), anchor, adding = false)
+        },
         onRemoveClick = { pokemon -> removeFavorite(pokemon) },
         onToggleDetails = { pokemon -> toggleDetails(pokemon) },
         onRetryDetails = { pokemon -> favoritesViewModel.retryDetail(pokemon.id) },

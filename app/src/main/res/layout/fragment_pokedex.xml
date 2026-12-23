@@ -7,28 +7,26 @@
 
     <TextView
         android:id="@+id/pokedexTitle"
+        style="@style/Widget.App.TextView.ScreenTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/screen_padding"
         android:layout_marginTop="@dimen/screen_padding"
         android:layout_marginEnd="@dimen/screen_padding"
         android:text="@string/nav_pokedex"
-        android:textSize="24sp"
-        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/pokedexSubtitle"
+        style="@style/Widget.App.TextView.Subtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/screen_padding"
         android:layout_marginTop="4dp"
         android:layout_marginEnd="@dimen/screen_padding"
         android:text="@string/pokedex_subtitle"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        android:textSize="13sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/pokedexTitle" />
@@ -37,8 +35,9 @@
         android:id="@+id/pokemonList"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:layout_marginTop="4dp"
         android:clipToPadding="false"
-        android:padding="@dimen/grid_spacing"
+        android:padding="@dimen/grid_outer_padding"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -51,6 +50,7 @@
         android:id="@+id/progress"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:indeterminateTint="@color/app_red"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -71,11 +71,10 @@
 
         <TextView
             android:id="@+id/errorMessage"
+            style="@style/Widget.App.TextView.BodyMuted"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="15sp"
             tools:text="Не удалось загрузить список покемонов" />
 
         <com.google.android.material.button.MaterialButton

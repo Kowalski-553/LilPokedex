@@ -1,11 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Base.Theme.LilPokedex" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.LilPokedex" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/app_red</item>
+        <item name="colorOnPrimary">@color/app_text</item>
+        <item name="colorSecondary">@color/favorite_gold</item>
+        <item name="colorOnSecondary">@color/app_bg</item>
+        <item name="android:colorBackground">@color/app_bg</item>
+        <item name="colorSurface">@color/app_surface</item>
+        <item name="colorOnSurface">@color/app_text</item>
+        <item name="colorOnSurfaceVariant">@color/app_text_muted</item>
+        <item name="colorOutline">@color/app_line</item>
+        <item name="colorOutlineVariant">@color/app_divider</item>
+        <item name="android:windowBackground">@color/app_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+
+        <!-- шрифт Unbounded везде -->
+        <item name="fontFamily">@font/unbounded</item>
+        <item name="android:fontFamily">@font/unbounded</item>
+        <item name="android:textViewStyle">@style/Widget.App.TextView</item>
+
+        <item name="materialCardViewStyle">@style/Widget.App.Card</item>
+        <item name="materialButtonStyle">@style/Widget.App.Button</item>
+        <item name="bottomNavigationStyle">@style/Widget.App.BottomNav</item>
     </style>
 
     <style name="Theme.LilPokedex" parent="Base.Theme.LilPokedex" />
 
-    <!-- сплеш-скрин -->
+    <!-- сплеш-скрин (без изменений) -->
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
         <item name="postSplashScreenTheme">@style/Theme.LilPokedex</item>

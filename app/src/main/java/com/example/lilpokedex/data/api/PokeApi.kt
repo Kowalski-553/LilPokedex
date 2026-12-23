@@ -15,4 +15,7 @@ interface PokeApi {
 
     @GET("pokemon/{id}")
     fun getPokemon(@Path("id") id: Int): Call<PokemonResponse>
+
+    @GET("type/{name}")
+    fun getType(@Path("name") name: String): Call<TypeResponse>
 }

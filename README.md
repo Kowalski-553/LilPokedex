@@ -24,6 +24,21 @@
 
 </details>
 
+<details>
+<summary>ИИ-редизайн</summary>
+
+<p align="center">
+  <img src="screenshots/redesign1.jpg" width="230" alt="Экран Покедекс — редизайн">
+  <img src="screenshots/redesign2.jpg" width="230" alt="Экран Сравнение — редизайн">
+  <img src="screenshots/redesign3.jpg" width="230" alt="Экран Коллекция — редизайн">
+</p>
+
+<p align="center">
+  <img src="screenshots/redesign4.jpg" width="230" alt="Карточка покемона — редизайн">
+</p>
+
+</details>
+
 ## Содержание
 
 - [О проекте](#о-проекте)

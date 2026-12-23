@@ -18,6 +18,9 @@ import com.example.lilpokedex.data.api.PokeApiClient
 import com.example.lilpokedex.data.model.PokemonPreview
 import com.example.lilpokedex.databinding.ItemFavoriteBinding
 import com.example.lilpokedex.databinding.ViewStatRowBinding
+import com.example.lilpokedex.ui.design.TypeColors
+import com.example.lilpokedex.ui.design.applyArtworkRing
+import com.example.lilpokedex.ui.design.applyTypeChip
 import com.example.lilpokedex.viewmodel.FavoriteDetailState
 
 data class FavoriteCardItem(
@@ -28,6 +31,7 @@ data class FavoriteCardItem(
 
 class FavoriteAdapter(
     private val onPokemonClick: (PokemonPreview) -> Unit,
+    private val onRemoveAnimation: (View) -> Unit,
     private val onRemoveClick: (PokemonPreview) -> Unit,
     private val onToggleDetails: (PokemonPreview) -> Unit,
     private val onRetryDetails: (PokemonPreview) -> Unit,
@@ -73,19 +77,22 @@ class FavoriteAdapter(
 
             binding.pokemonNumber.text = formatPokemonNumber(pokemon.id)
             binding.pokemonName.text = formatPokemonName(pokemon.name)
+            FavoriteCardStyle.apply(binding.root, isFavorite = true)
+
+            val detail = (item.detailState as? FavoriteDetailState.Success)?.detail
+            val primaryType = detail?.types?.firstOrNull()
+            binding.pokemonImage.applyArtworkRing(TypeColors.color(context, primaryType))
             binding.pokemonImage.load(PokeApiClient.artworkUrl(pokemon.id)) {
                 crossfade(true)
                 placeholder(R.drawable.ic_pokeball)
                 error(R.drawable.ic_pokeball)
             }
-            FavoriteCardStyle.apply(binding.root, isFavorite = true)
-
-            val detail = (item.detailState as? FavoriteDetailState.Success)?.detail
-            val types = detail?.types.orEmpty().joinToString(TYPE_SEPARATOR) { type ->
-                formatPokemonName(type)
+            if (primaryType == null) {
+                binding.pokemonTypes.isVisible = false
+            } else {
+                binding.pokemonTypes.isVisible = true
+                binding.pokemonTypes.applyTypeChip(primaryType)
             }
-            binding.pokemonTypes.text = types
-            binding.pokemonTypes.isVisible = types.isNotEmpty()
             bindDetailState(item, context)
 
             binding.root.setOnClickListener { onPokemonClick(pokemon) }
@@ -95,6 +102,7 @@ class FavoriteAdapter(
                 if (isRemoving) return@setOnClickListener
                 isRemoving = true
                 binding.favoriteButton.isEnabled = false
+                onRemoveAnimation(binding.favoriteButton)
                 binding.root.animate()
                     .alpha(0f)
                     .setStartDelay(REMOVE_START_DELAY_MS)
@@ -157,22 +165,43 @@ class FavoriteAdapter(
             )
 
             val stats = detail.stats.associate { stat -> stat.name to stat.value }
-            bindStatRow(binding.detailStatHp, R.string.stat_hp, stats[STAT_HP], context)
-            bindStatRow(binding.detailStatAttack, R.string.stat_attack, stats[STAT_ATTACK], context)
-            bindStatRow(binding.detailStatDefense, R.string.stat_defense, stats[STAT_DEFENSE], context)
+            val typeColor = TypeColors.color(context, detail.types.firstOrNull())
+            bindStatRow(binding.detailStatHp, R.string.stat_hp, stats[STAT_HP], context, typeColor)
+            bindStatRow(
+                binding.detailStatAttack,
+                R.string.stat_attack,
+                stats[STAT_ATTACK],
+                context,
+                typeColor,
+            )
+            bindStatRow(
+                binding.detailStatDefense,
+                R.string.stat_defense,
+                stats[STAT_DEFENSE],
+                context,
+                typeColor,
+            )
             bindStatRow(
                 binding.detailStatSpecialAttack,
                 R.string.stat_special_attack,
                 stats[STAT_SPECIAL_ATTACK],
                 context,
+                typeColor,
             )
             bindStatRow(
                 binding.detailStatSpecialDefense,
                 R.string.stat_special_defense,
                 stats[STAT_SPECIAL_DEFENSE],
                 context,
+                typeColor,
             )
-            bindStatRow(binding.detailStatSpeed, R.string.stat_speed, stats[STAT_SPEED], context)
+            bindStatRow(
+                binding.detailStatSpeed,
+                R.string.stat_speed,
+                stats[STAT_SPEED],
+                context,
+                typeColor,
+            )
 
             binding.detailAbilities.text = detail.abilities
                 .joinToString(ABILITY_SEPARATOR) { ability -> formatPokemonName(ability) }
@@ -184,9 +213,13 @@ class FavoriteAdapter(
             @StringRes labelRes: Int,
             value: Int?,
             context: Context,
+            typeColor: Int,
         ) {
             row.statLabel.setText(labelRes)
-            row.statValue.text = value?.toString() ?: context.getString(R.string.value_unknown)
+            val valueText = value?.toString() ?: context.getString(R.string.value_unknown)
+            row.statValue.text = valueText
+            row.statBar.setStat(value ?: 0, typeColor)
+            row.statBar.contentDescription = context.getString(labelRes) + ": " + valueText
         }
 
         private fun renderExpanded(item: FavoriteCardItem, animate: Boolean) {
@@ -323,7 +356,6 @@ class FavoriteAdapter(
     }
 
     private companion object {
-        const val TYPE_SEPARATOR = " / "
         const val ABILITY_SEPARATOR = ", "
         const val REMOVE_START_DELAY_MS = 250L
         const val REMOVE_FADE_DURATION_MS = 300L

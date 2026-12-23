@@ -19,12 +19,23 @@ class PokedexViewModel(
     private val _state = MutableLiveData<PokedexUiState>(PokedexUiState.Loading)
     val state: LiveData<PokedexUiState> = _state
 
+    private val _typeMap = MutableLiveData<Map<Int, String>>(emptyMap())
+    val typeMap: LiveData<Map<Int, String>> = _typeMap
+
     private var loadStarted = false
+    private var typesRequested = false
 
     fun loadPokedex() {
+        loadTypes()
         if (loadStarted) return
         loadStarted = true
         load()
+    }
+
+    fun loadTypes() {
+        if (typesRequested) return
+        typesRequested = true
+        repository.loadTypeMap { types -> _typeMap.value = types }
     }
 
     fun retry() {

@@ -1,5 +1,6 @@
 package com.example.lilpokedex.ui
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.transition.AutoTransition
 import android.transition.TransitionManager
@@ -10,6 +11,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -25,6 +27,9 @@ import com.example.lilpokedex.data.model.PokemonPreview
 import com.example.lilpokedex.databinding.DialogPokemonPickerBinding
 import com.example.lilpokedex.databinding.FragmentComparisonBinding
 import com.example.lilpokedex.databinding.ViewCompareStatRowBinding
+import com.example.lilpokedex.ui.design.TypeColors
+import com.example.lilpokedex.ui.design.applyArtworkRing
+import com.example.lilpokedex.ui.design.applyTypeChip
 import com.example.lilpokedex.viewmodel.ComparisonResultState
 import com.example.lilpokedex.viewmodel.ComparisonUiState
 import com.example.lilpokedex.viewmodel.ComparisonViewModel
@@ -32,7 +37,11 @@ import com.example.lilpokedex.viewmodel.FavoritesViewModel
 import com.example.lilpokedex.viewmodel.PokedexUiState
 import com.example.lilpokedex.viewmodel.PokedexViewModel
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.shape.CornerFamily
+import com.google.android.material.shape.MaterialShapeDrawable
+import com.google.android.material.shape.ShapeAppearanceModel
 
 class ComparisonFragment : Fragment() {
 
@@ -44,6 +53,8 @@ class ComparisonFragment : Fragment() {
     private val favoritesViewModel: FavoritesViewModel by activityViewModels()
 
     private var pickerDialog: AlertDialog? = null
+    private var latestState: ComparisonUiState? = null
+    private var typeMap: Map<Int, String> = emptyMap()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -57,6 +68,8 @@ class ComparisonFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.firstSlotCard.setOnClickListener { showPicker(Slot.FIRST) }
+        binding.secondSlotCard.setOnClickListener { showPicker(Slot.SECOND) }
         binding.pickFirstButton.setOnClickListener { showPicker(Slot.FIRST) }
         binding.pickSecondButton.setOnClickListener { showPicker(Slot.SECOND) }
         binding.swapButton.setOnClickListener {
@@ -66,7 +79,15 @@ class ComparisonFragment : Fragment() {
         binding.compareButton.setOnClickListener { viewModel.compare() }
         binding.comparisonRetryButton.setOnClickListener { viewModel.retry() }
 
-        viewModel.state.observe(viewLifecycleOwner) { state -> render(state) }
+        viewModel.state.observe(viewLifecycleOwner) { state ->
+            latestState = state
+            render(state)
+        }
+        pokedexViewModel.typeMap.observe(viewLifecycleOwner) { types ->
+            typeMap = types
+            latestState?.let { state -> render(state) }
+        }
+        pokedexViewModel.loadTypes()
     }
 
     override fun onDestroyView() {
@@ -80,14 +101,18 @@ class ComparisonFragment : Fragment() {
         TransitionManager.beginDelayedTransition(binding.comparisonContent, AutoTransition())
 
         bindSlot(
+            card = binding.firstSlotCard,
             image = binding.firstImage,
             name = binding.firstName,
+            type = binding.firstType,
             button = binding.pickFirstButton,
             pokemon = state.first,
         )
         bindSlot(
+            card = binding.secondSlotCard,
             image = binding.secondImage,
             name = binding.secondName,
+            type = binding.secondType,
             button = binding.pickSecondButton,
             pokemon = state.second,
         )
@@ -133,28 +158,50 @@ class ComparisonFragment : Fragment() {
     }
 
     private fun bindSlot(
+        card: MaterialCardView,
         image: ImageView,
         name: TextView,
+        type: TextView,
         button: MaterialButton,
         pokemon: PokemonPreview?,
     ) {
+        val context = requireContext()
         if (pokemon == null) {
+            card.strokeColor = ContextCompat.getColor(context, R.color.app_line)
+            image.applyArtworkRing(TypeColors.color(context, null))
             image.setImageResource(R.drawable.ic_pokeball)
             image.contentDescription = null
-            name.text = getString(R.string.comparison_not_selected)
+            name.isVisible = false
+            type.isVisible = false
+            button.isVisible = true
             button.setText(R.string.comparison_pick)
             return
         }
 
         val displayName = formatPokemonName(pokemon.name)
+        val typeName = typeMap[pokemon.id]
+        val typeColor = TypeColors.color(context, typeName)
+        card.strokeColor = if (typeName == null) {
+            ContextCompat.getColor(context, R.color.app_line)
+        } else {
+            typeColor
+        }
+        image.applyArtworkRing(typeColor)
         image.load(PokeApiClient.artworkUrl(pokemon.id)) {
             crossfade(true)
             placeholder(R.drawable.ic_pokeball)
             error(R.drawable.ic_pokeball)
         }
         image.contentDescription = displayName
+        name.isVisible = true
         name.text = displayName
-        button.setText(R.string.comparison_change)
+        if (typeName == null) {
+            type.isVisible = false
+        } else {
+            type.isVisible = true
+            type.applyTypeChip(typeName)
+        }
+        button.isVisible = false
     }
 
     private fun bindResult(
@@ -162,15 +209,35 @@ class ComparisonFragment : Fragment() {
         second: PokemonDetail,
         result: ComparisonResult,
     ) {
+        val context = requireContext()
         val firstName = formatPokemonName(first.name)
         val secondName = formatPokemonName(second.name)
+        val firstColor = TypeColors.color(context, first.types.firstOrNull())
+        val secondColor = TypeColors.color(context, second.types.firstOrNull())
 
         binding.winnerName.text = formatPokemonName(result.winnerName)
-        binding.winChances.text = getString(
+        binding.firstResultName.text = firstName
+        binding.firstResultName.setTextColor(firstColor)
+        binding.secondResultName.text = secondName
+        binding.secondResultName.setTextColor(secondColor)
+        binding.winChanceBar.setShares(
+            leftShare = (result.pokemonAWinChance / 100.0).toFloat(),
+            leftColor = firstColor,
+            rightColor = secondColor,
+        )
+        binding.winChanceBar.contentDescription = getString(
             R.string.comparison_chances_format,
             firstName,
             result.pokemonAWinChance,
             secondName,
+            result.pokemonBWinChance,
+        )
+        binding.winChances.text = getString(
+            R.string.comparison_percent_format,
+            result.pokemonAWinChance,
+        )
+        binding.secondWinPercent.text = getString(
+            R.string.comparison_percent_format,
             result.pokemonBWinChance,
         )
         binding.turnsToWin.text = getString(
@@ -181,7 +248,9 @@ class ComparisonFragment : Fragment() {
             formatTurns(result.turnsToWinB),
         )
         binding.firstStatHeader.text = firstName
+        binding.firstStatHeader.setTextColor(firstColor)
         binding.secondStatHeader.text = secondName
+        binding.secondStatHeader.setTextColor(secondColor)
 
         val firstStats = first.stats.associate { stat -> stat.name to stat.value }
         val secondStats = second.stats.associate { stat -> stat.name to stat.value }
@@ -247,9 +316,14 @@ class ComparisonFragment : Fragment() {
         }
 
     private fun animateSwapButton() {
-        binding.swapButton.animate()
-            .rotationBy(180f)
+        val button = binding.swapButton
+        button.animate().cancel()
+        button.rotationY = 0f
+        button.cameraDistance = SWAP_CAMERA_DISTANCE_DP * resources.displayMetrics.density
+        button.animate()
+            .rotationY(360f)
             .setDuration(SWAP_ANIMATION_DURATION_MS)
+            .withEndAction { button.rotationY = 0f }
             .start()
     }
 
@@ -269,6 +343,7 @@ class ComparisonFragment : Fragment() {
         )
         var pokedexState: PokedexUiState = PokedexUiState.Loading
         var favoriteIds: Set<Int> = emptySet()
+        var pickerTypeMap: Map<Int, String> = emptyMap()
 
         fun updateContent() {
             when (val state = pokedexState) {
@@ -301,6 +376,7 @@ class ComparisonFragment : Fragment() {
                             PokemonCardItem(
                                 pokemon = pokemon,
                                 isFavorite = pokemon.id in favoriteIds,
+                                primaryType = pickerTypeMap[pokemon.id],
                             )
                         },
                     )
@@ -332,8 +408,13 @@ class ComparisonFragment : Fragment() {
             favoriteIds = favorites.map { pokemon -> pokemon.id }.toSet()
             updateContent()
         }
+        val typeMapObserver = Observer<Map<Int, String>> { types ->
+            pickerTypeMap = types
+            updateContent()
+        }
         pokedexViewModel.state.observe(viewLifecycleOwner, pokedexObserver)
         favoritesViewModel.favorites.observe(viewLifecycleOwner, favoritesObserver)
+        pokedexViewModel.typeMap.observe(viewLifecycleOwner, typeMapObserver)
 
         val dialog = MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.picker_title)
@@ -343,6 +424,7 @@ class ComparisonFragment : Fragment() {
         dialog.setOnDismissListener {
             pokedexViewModel.state.removeObserver(pokedexObserver)
             favoritesViewModel.favorites.removeObserver(favoritesObserver)
+            pokedexViewModel.typeMap.removeObserver(typeMapObserver)
             dialogBinding.favoritesFilter.setOnCheckedChangeListener(null)
             dialogBinding.pickerList.adapter = null
             if (pickerDialog === dialog) {
@@ -352,11 +434,32 @@ class ComparisonFragment : Fragment() {
 
         pickerDialog = dialog
         dialog.show()
+        applyDialogBackground(dialog)
         dialog.window?.setLayout(
             (resources.displayMetrics.widthPixels * DIALOG_WIDTH_FRACTION).toInt(),
             ViewGroup.LayoutParams.WRAP_CONTENT,
         )
         pokedexViewModel.loadPokedex()
+    }
+
+    private fun applyDialogBackground(dialog: AlertDialog) {
+        val context = requireContext()
+        val density = resources.displayMetrics.density
+        val cut = DIALOG_CUT_DP * density
+        val shape = ShapeAppearanceModel.builder()
+            .setTopRightCorner(CornerFamily.CUT, cut)
+            .setBottomLeftCorner(CornerFamily.CUT, cut)
+            .build()
+        val background = MaterialShapeDrawable(shape).apply {
+            fillColor = ColorStateList.valueOf(
+                ContextCompat.getColor(context, R.color.app_surface),
+            )
+            strokeColor = ColorStateList.valueOf(
+                ContextCompat.getColor(context, R.color.app_line),
+            )
+            strokeWidth = density
+        }
+        dialog.window?.setBackgroundDrawable(background)
     }
 
     private fun buildPokedexErrorMessage(details: String?): String =
@@ -374,7 +477,9 @@ class ComparisonFragment : Fragment() {
     private companion object {
         const val PICKER_COLUMNS = 2
         const val DIALOG_WIDTH_FRACTION = 0.92f
+        const val DIALOG_CUT_DP = 18f
         const val SWAP_ANIMATION_DURATION_MS = 250L
+        const val SWAP_CAMERA_DISTANCE_DP = 4000f
         const val INFINITE_TURNS = 999
 
         const val STAT_HP = "hp"

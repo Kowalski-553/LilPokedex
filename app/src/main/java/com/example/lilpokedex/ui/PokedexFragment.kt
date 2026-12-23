@@ -32,6 +32,7 @@ class PokedexFragment : Fragment() {
 
     private var allPokemons: List<PokemonPreview> = emptyList()
     private var favoriteIds: Set<Int> = emptySet()
+    private var typeMap: Map<Int, String> = emptyMap()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -54,6 +55,10 @@ class PokedexFragment : Fragment() {
         viewModel.state.observe(viewLifecycleOwner) { state -> render(state) }
         favoritesViewModel.favorites.observe(viewLifecycleOwner) { favorites ->
             favoriteIds = favorites.map { pokemon -> pokemon.id }.toSet()
+            submitItems()
+        }
+        viewModel.typeMap.observe(viewLifecycleOwner) { types ->
+            typeMap = types
             submitItems()
         }
         viewModel.loadPokedex()
@@ -84,7 +89,11 @@ class PokedexFragment : Fragment() {
     private fun submitItems() {
         adapter.submitList(
             allPokemons.map { pokemon ->
-                PokemonCardItem(pokemon = pokemon, isFavorite = pokemon.id in favoriteIds)
+                PokemonCardItem(
+                    pokemon = pokemon,
+                    isFavorite = pokemon.id in favoriteIds,
+                    primaryType = typeMap[pokemon.id],
+                )
             },
         )
     }

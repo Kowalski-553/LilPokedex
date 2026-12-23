@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_bg">#FF0A0A0A</color>
+    <color name="app_surface">#FF141414</color>
+    <color name="app_line">#FF3A3A3A</color>
+    <color name="app_divider">#FF2E2E2E</color>
+    <color name="app_text">#FFF4F4F4</color>
+    <color name="app_text_muted">#FFA8A8A8</color>
+    <color name="app_red">#FFC8202A</color>
+    <color name="app_red_accent">#FFE3262F</color>
+    <color name="app_button_secondary">#FF262626</color>
+    <color name="app_segment_off">#FF2E2E2E</color>
+    <color name="app_ring_neutral">#FF555555</color>
+    <color name="app_decor_number">#FF3A3A3A</color>
+
+    <!-- цвета стихий (кольцо артворка, рамка, бейдж, шкалы) -->
+    <color name="type_normal">#FFA8A8A8</color>
+    <color name="type_fire">#FFF28C52</color>
+    <color name="type_water">#FF5AA9E6</color>
+    <color name="type_electric">#FFF2D14E</color>
+    <color name="type_grass">#FF7BC47F</color>
+    <color name="type_ice">#FF7FD8D8</color>
+    <color name="type_fighting">#FFD6584F</color>
+    <color name="type_poison">#FFB58AD9</color>
+    <color name="type_ground">#FFD9B26B</color>
+    <color name="type_flying">#FF9DB7F5</color>
+    <color name="type_psychic">#FFF2679E</color>
+    <color name="type_bug">#FFA8C23C</color>
+    <color name="type_rock">#FFB8A86A</color>
+    <color name="type_ghost">#FF7C6BB0</color>
+    <color name="type_dragon">#FF6E5BE0</color>
+    <color name="type_dark">#FF7A6A5E</color>
+    <color name="type_steel">#FFA9B6C4</color>
+    <color name="type_fairy">#FFF29BC8</color>
+    <color name="type_unknown">#FF555555</color>
+</resources>

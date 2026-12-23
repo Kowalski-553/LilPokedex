@@ -10,14 +10,19 @@
         android:id="@+id/favoritesFilter"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/picker_favorites_only" />
+        android:fontFamily="@font/unbounded"
+        android:minHeight="48dp"
+        android:text="@string/picker_favorites_only"
+        android:textColor="@color/app_text"
+        android:textSize="13sp" />
 
     <ProgressBar
         android:id="@+id/pickerProgress"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="16dp" />
+        android:layout_marginTop="16dp"
+        android:indeterminateTint="@color/app_red" />
 
     <LinearLayout
         android:id="@+id/pickerErrorGroup"
@@ -31,11 +36,10 @@
 
         <TextView
             android:id="@+id/pickerErrorMessage"
+            style="@style/Widget.App.TextView.BodyMuted"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="15sp"
             tools:text="Не удалось загрузить список покемонов" />
 
         <com.google.android.material.button.MaterialButton
@@ -48,13 +52,12 @@
 
     <TextView
         android:id="@+id/pickerEmpty"
+        style="@style/Widget.App.TextView.BodyMuted"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:gravity="center"
         android:text="@string/picker_empty"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        android:textSize="15sp"
         android:visibility="gone"
         tools:visibility="visible" />
 

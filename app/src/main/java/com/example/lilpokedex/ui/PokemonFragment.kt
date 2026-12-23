@@ -17,6 +17,9 @@ import com.example.lilpokedex.data.model.PokemonDetail
 import com.example.lilpokedex.data.model.PokemonPreview
 import com.example.lilpokedex.databinding.FragmentPokemonBinding
 import com.example.lilpokedex.databinding.ViewStatRowBinding
+import com.example.lilpokedex.ui.design.TypeColors
+import com.example.lilpokedex.ui.design.applyArtworkRing
+import com.example.lilpokedex.ui.design.applyTypeChip
 import com.example.lilpokedex.viewmodel.FavoritesViewModel
 import com.example.lilpokedex.viewmodel.PokemonUiState
 import com.example.lilpokedex.viewmodel.PokemonViewModel
@@ -82,9 +85,12 @@ class PokemonFragment : Fragment() {
     private fun bindPokemon(pokemon: PokemonDetail) {
         currentPokemon = pokemon
         val displayName = formatPokemonName(pokemon.name)
+        val primaryType = pokemon.types.firstOrNull()
+        val typeColor = TypeColors.color(requireContext(), primaryType)
 
         updateFavoriteButton()
-        binding.toolbar.title = displayName
+        binding.heroCard.strokeColor = typeColor
+        binding.pokemonImage.applyArtworkRing(typeColor)
         binding.pokemonImage.load(pokemon.imageUrl ?: PokeApiClient.artworkUrl(pokemon.id)) {
             crossfade(true)
             placeholder(R.drawable.ic_pokeball)
@@ -92,9 +98,8 @@ class PokemonFragment : Fragment() {
         }
         binding.pokemonNumber.text = formatPokemonNumber(pokemon.id)
         binding.pokemonName.text = displayName
-        binding.pokemonTypes.text = pokemon.types.joinToString(TYPE_SEPARATOR) { type ->
-            formatPokemonName(type)
-        }
+        bindTypeChip(binding.pokemonTypes, pokemon.types.getOrNull(0))
+        bindTypeChip(binding.pokemonTypesSecond, pokemon.types.getOrNull(1))
         binding.pokemonHeight.text = getString(R.string.pokemon_height_format, pokemon.heightMeters)
         binding.pokemonWeight.text = getString(R.string.pokemon_weight_format, pokemon.weightKg)
         binding.pokemonAbilities.text = pokemon.abilities
@@ -102,17 +107,44 @@ class PokemonFragment : Fragment() {
             .ifEmpty { getString(R.string.value_unknown) }
 
         val stats = pokemon.stats.associate { it.name to it.value }
-        bindStatRow(binding.statHp, R.string.stat_hp, stats[STAT_HP])
-        bindStatRow(binding.statAttack, R.string.stat_attack, stats[STAT_ATTACK])
-        bindStatRow(binding.statDefense, R.string.stat_defense, stats[STAT_DEFENSE])
-        bindStatRow(binding.statSpecialAttack, R.string.stat_special_attack, stats[STAT_SPECIAL_ATTACK])
-        bindStatRow(binding.statSpecialDefense, R.string.stat_special_defense, stats[STAT_SPECIAL_DEFENSE])
-        bindStatRow(binding.statSpeed, R.string.stat_speed, stats[STAT_SPEED])
+        bindStatRow(binding.statHp, R.string.stat_hp, stats[STAT_HP], typeColor)
+        bindStatRow(binding.statAttack, R.string.stat_attack, stats[STAT_ATTACK], typeColor)
+        bindStatRow(binding.statDefense, R.string.stat_defense, stats[STAT_DEFENSE], typeColor)
+        bindStatRow(
+            binding.statSpecialAttack,
+            R.string.stat_special_attack,
+            stats[STAT_SPECIAL_ATTACK],
+            typeColor,
+        )
+        bindStatRow(
+            binding.statSpecialDefense,
+            R.string.stat_special_defense,
+            stats[STAT_SPECIAL_DEFENSE],
+            typeColor,
+        )
+        bindStatRow(binding.statSpeed, R.string.stat_speed, stats[STAT_SPEED], typeColor)
     }
 
-    private fun bindStatRow(row: ViewStatRowBinding, @StringRes labelRes: Int, value: Int?) {
+    private fun bindTypeChip(view: android.widget.TextView, type: String?) {
+        if (type == null) {
+            view.isVisible = false
+            return
+        }
+        view.isVisible = true
+        view.applyTypeChip(type)
+    }
+
+    private fun bindStatRow(
+        row: ViewStatRowBinding,
+        @StringRes labelRes: Int,
+        value: Int?,
+        typeColor: Int,
+    ) {
         row.statLabel.setText(labelRes)
-        row.statValue.text = value?.toString() ?: getString(R.string.value_unknown)
+        val valueText = value?.toString() ?: getString(R.string.value_unknown)
+        row.statValue.text = valueText
+        row.statBar.setStat(value ?: 0, typeColor)
+        row.statBar.contentDescription = getString(labelRes) + ": " + valueText
     }
 
     private fun updateFavoriteButton() {
@@ -134,7 +166,6 @@ class PokemonFragment : Fragment() {
 
     companion object {
         const val ARG_POKEMON_ID = "pokemonId"
-        private const val TYPE_SEPARATOR = " / "
         private const val ABILITY_SEPARATOR = ", "
 
         private const val STAT_HP = "hp"

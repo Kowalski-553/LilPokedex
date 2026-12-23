@@ -62,6 +62,15 @@ data class NamedResourceResponse(
     val url: String,
 )
 
+data class TypeResponse(
+    val pokemon: List<TypePokemonSlotResponse>,
+)
+
+data class TypePokemonSlotResponse(
+    val slot: Int,
+    val pokemon: NamedResourceResponse,
+)
+
 private const val DECIMETERS_PER_METER = 10.0
 private const val HECTOGRAMS_PER_KILOGRAM = 10.0
 
